@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build active C++ file",
+      "type": "shell",
+      "command": "clang++",
+      "args": [
+        "-std=c++17",
+        "${file}",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "Compile the active C++ source file"
+    },
+    {
+      "label": "build active C file",
+      "type": "shell",
+      "command": "clang",
+      "args": [
+        "-std=c17",
+        "${file}",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}"
+      ],
+      "group": "build",
+      "problemMatcher": ["$gcc"],
+      "detail": "Compile the active C source file"
+    },
+    {
+      "label": "build active Pascal file",
+      "type": "shell",
+      "command": "fpc",
+      "args": [
+        "${file}",
+        "-FE${fileDirname}",
+        "-o${fileBasenameNoExtension}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "detail": "Compile the active Pascal file with FreePascal"
+    },
+    {
+      "label": "build and run active Java file",
+      "type": "shell",
+      "command": "sh",
+      "args": [
+        "-c",
+        "javac \"${file}\" && java \"${fileBasenameNoExtension}\""
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "detail": "Compile and run the active Java file"
+    },
+    {
+      "label": "build and run active Haskell file",
+      "type": "shell",
+      "command": "sh",
+      "args": [
+        "-c",
+        "ghc \"${file}\" -o \"${fileBasenameNoExtension}\" && ./\"${fileBasenameNoExtension}\""
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Compile and run the active Haskell file"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Python **
+C++ **
+C **
+Rust **
+Java **
+Go **
+Elixir **
+Swift **
+Scala **
+Julia **
+FreePascal **
+Haskell **
